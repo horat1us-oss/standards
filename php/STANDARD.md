@@ -40,7 +40,7 @@ The reference files are in [`php/templates/`](templates/). Documented exceptions
   The old `phpcbf` script is removed (replaced by `fix`), and so are `cover-xml`-style duplicates.
 - `config.platform.php` is `8.4.1`, and `sort-packages` is true. yii2 packages also allow the `yiisoft/yii2-composer` plugin.
 - `composer validate` passes.
-- [`php/templates/composer.json`](templates/composer.json) and [`php/templates/composer.yii2.json`](templates/composer.yii2.json) show the layout of a plain and a yii2 package. Their `require-dev` and `scripts` predate v2 (they still list PHPCS), so where they differ from this section, this section wins.
+- [`php/templates/composer.json`](templates/composer.json) and [`php/templates/composer.yii2.json`](templates/composer.yii2.json) are a plain and a yii2 package that follow this section.
 - **Lock files (v2.2):** don't commit `composer.lock`. It is listed in `.gitignore`. `config.platform.php` stays `8.4.1`, so CI resolves the set a PHP 8.4 user gets.
 
 ## 4. `phpunit.xml`
@@ -68,8 +68,8 @@ Put this block (also in [`php/templates/README-badges.md`](templates/README-badg
 ## 6. Leftovers to remove
 - `.travis.yml`, `.scrutinizer.yml`, `.styleci.yml`, and the phpcs config files
 - the corresponding lines in `.gitattributes`
-- `.gitattributes` export-ignores `/tests`, `/.github`, `/phpunit.xml` and `/.php-cs-fixer.dist.php` (and `/codecov.yml`, see 5b). Keep existing lines. [`php/templates/.gitattributes`](templates/.gitattributes) predates the PHP-CS-Fixer and codecov lines; add the lines it lacks.
-- `.gitignore` contains `/composer.lock`, `.php-cs-fixer.cache`, `coverage.xml`, `.phpunit.result.cache` and `.phpunit.cache/`. Keep existing lines. Never commit PHPUnit cache files.
+- `.gitattributes` export-ignores `/tests`, `/.github`, `/phpunit.xml` and `/.php-cs-fixer.dist.php` (and `/codecov.yml`, see 5b). Keep existing lines. See [`php/templates/.gitattributes`](templates/.gitattributes).
+- `.gitignore` contains `/composer.lock`, `.php-cs-fixer.cache`, `coverage.xml`, `.phpunit.result.cache` and `.phpunit.cache/`, as in [`php/templates/.gitignore`](templates/.gitignore). Keep existing lines. Never commit PHPUnit cache files.
 
 ## Exemption: `yii2-asset-free`
 Recorded as `exempt: true` in [`repos.yml`](../repos.yml) and listed in [`exceptions.md`](exceptions.md).
