@@ -11,14 +11,14 @@ The workflow's `branches: [ master ]` becomes `[ main ]`. This is always allowed
 | yii2-configurator | `default_branch: main` |
 | yii2-url-validator | `default_branch: main` |
 
-## Documented `php.yml` additions (v2.1)
+## Documented `php.yml` additions
 
-These are allowed only in the forms listed in STANDARD §1. Each one is also listed in the PR body that introduced it.
+These are allowed only in the forms listed in STANDARD §1. Each one is also listed in the PR body that adds it.
 
 | Repo | Documented additions | `php_yml_additions` | Why |
 |---|---|---|---|
-| yii2-configurator | job-level `postgres` service; job-level `env:` with `DB_DSN`, `DB_USER`, `DB_PASSWORD`; `extensions: pdo, pdo_pgsql` on `Install PHP`; `Run PHPStan` step | `[postgres-service, db-env, pdo_pgsql, phpstan]` | Integration tests run against Postgres; the repo already used PHPStan |
-| yii2-model-schema | `Run PHPStan` step | `[phpstan]` | The repo already used PHPStan |
+| yii2-configurator | job-level `postgres` service; job-level `env:` with `DB_DSN`, `DB_USER`, `DB_PASSWORD`; `extensions: pdo, pdo_pgsql` on `Install PHP`; `Run PHPStan` step | `[postgres-service, db-env, pdo_pgsql, phpstan]` | Integration tests run against Postgres; the repo uses PHPStan |
+| yii2-model-schema | `Run PHPStan` step | `[phpstan]` | The repo uses PHPStan |
 
 Allowed `php_yml_additions` values:
 
