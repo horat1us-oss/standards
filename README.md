@@ -13,14 +13,14 @@ The repo holds three kinds of things:
 | Path | What it is |
 |---|---|
 | `repos.yml` | Every repo covered by a standard: ecosystem, default branch, and exceptions |
-| `php/STANDARD.md` | The PHP package standard (current version: v2.2) |
+| `php/STANDARD.md` | The PHP package standard |
 | `php/exceptions.md` | Documented exceptions to the PHP standard, one row per repo |
 | `php/templates/` | Reference files, copied byte for byte into package repos |
 | `github/POLICY.md` | Org-wide GitHub settings: rulesets, required checks, webhooks |
 | `github/rulesets/` | Ruleset definitions, as JSON accepted by the GitHub rulesets API |
 | `scripts/` | `audit.sh` (read-only audit), `apply-ruleset.sh` (dry run by default), `check-hooks.sh` (read-only) |
 | `npm/` | Placeholder for the npm standard, which comes later |
-| `CHANGELOG.md` | Version history of each standard, with the decision behind each change |
+| `CHANGELOG.md` | Dated record of changes to the standards, with the reason for each |
 
 ## Applying a standard to a repo
 
@@ -32,11 +32,6 @@ The repo holds three kinds of things:
 
 The scripts need an authenticated [`gh`](https://cli.github.com/) and `jq`. [`yq`](https://github.com/mikefarah/yq) is used when it is installed; without it, a small built-in parser reads `repos.yml`.
 
-## Versioning
+## Changing a standard
 
-Each ecosystem's standard is versioned on its own, as `vMAJOR.MINOR`, and its `STANDARD.md` title shows the current version.
-
-- **Major** (v1 → v2): a change that every repo has to adopt and that replaces tooling, such as the lint tool or the badge set.
-- **Minor** (v2 → v2.1): a refinement, such as a new reference file or a newly allowed exception, or a smaller change rolled out to all repos.
-
-Every change to a standard gets a `CHANGELOG.md` entry that records the decision behind it. Templates are only ever changed together with the matching `STANDARD.md` change and CHANGELOG entry.
+Every change to a standard updates its templates and its `STANDARD.md` together, in the same PR, and gets a dated `CHANGELOG.md` entry that says what changed and why.
