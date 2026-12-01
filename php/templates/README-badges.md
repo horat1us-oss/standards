@@ -1,0 +1,5 @@
+[![Latest Stable Version](https://poser.pugx.org/<package>/version)](https://packagist.org/packages/<package>)
+[![Total Downloads](https://poser.pugx.org/<package>/downloads)](https://packagist.org/packages/<package>)
+[![Test & Lint](https://github.com/horat1us-oss/<repo>/actions/workflows/php.yml/badge.svg?branch=<branch>)](https://github.com/horat1us-oss/<repo>/actions/workflows/php.yml)
+[![codecov](https://codecov.io/gh/horat1us-oss/<repo>/branch/<branch>/graph/badge.svg)](https://codecov.io/gh/horat1us-oss/<repo>)
+[![License](https://poser.pugx.org/<package>/license)](https://packagist.org/packages/<package>)

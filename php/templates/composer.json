@@ -1,0 +1,42 @@
+{
+  "name": "horat1us/detect-caller",
+  "description": "Util to detect caller of current method/function.",
+  "type": "library",
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.95",
+    "phpunit/phpunit": "^13.4"
+  },
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "horat1us",
+      "email": "reclamme@gmail.com"
+    }
+  ],
+  "minimum-stability": "stable",
+  "require": {
+    "php": ">=8.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "Horat1us\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Horat1us\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "lint": "php-cs-fixer check --diff",
+    "fix": "php-cs-fixer fix",
+    "test": "phpunit",
+    "cover": "phpunit --coverage-clover=coverage.xml"
+  },
+  "config": {
+    "sort-packages": true,
+    "platform": {
+      "php": "8.4.1"
+    }
+  }
+}
