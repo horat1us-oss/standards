@@ -25,7 +25,7 @@ The only bypass actor is `OrganizationAdmin`, with `bypass_mode: pull_request`. 
 
 ## Webhooks
 
-- No Travis CI or Scrutinizer webhooks. Those services are retired for these repos, so their hooks are delivered nowhere useful and must be deleted. `scripts/check-hooks.sh` flags them and `scripts/audit.sh` counts them in the `dead_hooks` column.
+- No Travis CI or Scrutinizer webhooks. `scripts/check-hooks.sh` flags them and `scripts/audit.sh` counts them in the `dead_hooks` column.
 - Any other hook is reviewed case by case before it is changed or removed.
 - Hook URLs can carry credentials. Tools in this repo print a hook's host only, and masked, never its full URL.
 
