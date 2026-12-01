@@ -1,54 +1,49 @@
 {
-  "name": "horat1us/yii2-static-behavior",
-  "description": "Static Behavior for Yii2",
-  "type": "library",
-  "require": {
-    "php": ">=8.4",
-    "yiisoft/yii2": "^2.0.53"
-  },
-  "require-dev": {
-    "horat1us/yii2-asset-free": "^1.0.1",
-    "phpunit/phpunit": "^13.4",
-    "squizlabs/php_codesniffer": "^4.0"
-  },
-  "license": "MIT",
-  "authors": [
-    {
-      "name": "Alexander Letnikow",
-      "email": "reclamme@gmail.com"
-    }
-  ],
-  "minimum-stability": "stable",
-  "autoload": {
-    "psr-4": {
-      "Horat1us\\Yii\\": "src/"
-    }
-  },
-  "autoload-dev": {
-    "psr-4": {
-      "Horat1us\\Yii\\Tests\\": "tests/"
-    }
-  },
-  "config": {
-    "process-timeout": 1800,
-    "sort-packages": true,
-    "platform": {
-      "php": "8.4.1"
+    "name": "horat1us/yii2-uuid-validator",
+    "description": "Yii2 UUID Validator",
+    "type": "library",
+    "require": {
+        "php": ">=8.4",
+        "yiisoft/yii2": "^2.0.53",
+        "ramsey/uuid": "^3.8 | ^4.7"
     },
-    "allow-plugins": {
-      "yiisoft/yii2-composer": true
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "horat1us/yii2-asset-free": "^1.0.1",
+        "phpunit/phpunit": "^13.4"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Alexander Letnikow",
+            "email": "reclamme@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "config": {
+        "process-timeout": 1800,
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.1"
+        },
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        }
+    },
+    "scripts": {
+        "lint": "./vendor/bin/php-cs-fixer check --diff",
+        "fix": "./vendor/bin/php-cs-fixer fix",
+        "test": "./vendor/bin/phpunit",
+        "cover": "./vendor/bin/phpunit --coverage-clover=coverage.xml"
+    },
+    "autoload": {
+        "psr-4": {
+            "Horat1us\\Yii\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Horat1us\\Yii\\Tests\\": "tests/"
+        }
     }
-  },
-  "scripts": {
-    "lint": "./vendor/bin/phpcs --standard=PSR2 ./src ./tests",
-    "phpcbf": "./vendor/bin/phpcbf --standard=PSR2 ./src ./tests",
-    "test": "./vendor/bin/phpunit",
-    "cover": "./vendor/bin/phpunit --coverage-clover=coverage.xml"
-  },
-  "keywords": [
-    "yii2",
-    "static",
-    "behavior",
-    "bootstrap"
-  ]
 }
