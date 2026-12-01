@@ -41,3 +41,11 @@ jobs:
           yq --version
           yq -e '.repos | length > 0' repos.yml
           yq -e '[.repos[] | select(.name == null or .ecosystem == null or .default_branch == null)] | length == 0' repos.yml
+
+      - name: Check the built-in parser agrees with yq
+        run: |
+          if [ ! -f scripts/lib.sh ]; then
+            echo "scripts/lib.sh doesn't exist yet; skipping."
+            exit 0
+          fi
+          diff <(bash -c '. scripts/lib.sh; repos_tsv') <(STANDARDS_NO_YQ=1 bash -c '. scripts/lib.sh; repos_tsv')
