@@ -1,0 +1,103 @@
+# Repos covered by the horat1us-oss standards.
+#
+# Schema (one entry per repo under `repos:`):
+#   name               repo name in the org (required)
+#   ecosystem          which standard applies: php (required)
+#   default_branch     the repo's default branch (required)
+#   php_yml_additions  documented additions to php.yml, as an inline list, from:
+#                      postgres-service, db-env, pdo_pgsql, phpstan
+#                      (see php/exceptions.md)
+#   exempt             true when the repo follows only the exemption in
+#                      php/STANDARD.md (yii2-asset-free, a metapackage)
+#
+# Keep entries flat, one key per line, and lists inline ([a, b]).
+# scripts/lib.sh falls back to a small parser that reads only this layout
+# when yq isn't installed.
+
+org: horat1us-oss
+
+repos:
+  - name: detect-caller
+    ecosystem: php
+    default_branch: master
+  - name: environment-config
+    ecosystem: php
+    default_branch: master
+  - name: inn-parser
+    ecosystem: php
+    default_branch: master
+  - name: php-xml-convertible
+    ecosystem: php
+    default_branch: master
+  - name: yii2-asset-free
+    ecosystem: php
+    default_branch: master
+    exempt: true
+  - name: yii2-base
+    ecosystem: php
+    default_branch: master
+  - name: yii2-carbon-behavior
+    ecosystem: php
+    default_branch: master
+  - name: yii2-chain-bootstrap
+    ecosystem: php
+    default_branch: master
+  - name: yii2-configurator
+    ecosystem: php
+    default_branch: main
+    php_yml_additions: [postgres-service, db-env, pdo_pgsql, phpstan]
+  - name: yii2-console-bootstrap
+    ecosystem: php
+    default_branch: master
+  - name: yii2-const-range-validator
+    ecosystem: php
+    default_branch: master
+  - name: yii2-criteria
+    ecosystem: php
+    default_branch: master
+  - name: yii2-current-environment
+    ecosystem: php
+    default_branch: master
+  - name: yii2-di-bootstrap
+    ecosystem: php
+    default_branch: master
+  - name: yii2-enum-validator
+    ecosystem: php
+    default_branch: master
+  - name: yii2-environment-config
+    ecosystem: php
+    default_branch: master
+  - name: yii2-inn-validator
+    ecosystem: php
+    default_branch: master
+  - name: yii2-migration-bootstrap
+    ecosystem: php
+    default_branch: master
+  - name: yii2-model-schema
+    ecosystem: php
+    default_branch: master
+    php_yml_additions: [phpstan]
+  - name: yii2-monitoring
+    ecosystem: php
+    default_branch: master
+  - name: yii2-queue-log
+    ecosystem: php
+    default_branch: master
+  - name: yii2-scheduling
+    ecosystem: php
+    default_branch: master
+  - name: yii2-static-behavior
+    ecosystem: php
+    default_branch: master
+  - name: yii2-url-validator
+    ecosystem: php
+    default_branch: main
+  - name: yii2-uuid-behavior
+    ecosystem: php
+    default_branch: master
+  - name: yii2-uuid-validator
+    ecosystem: php
+    default_branch: master
+  - name: yii2-validation-exception
+    ecosystem: php
+    default_branch: master
